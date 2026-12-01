@@ -1,4 +1,4 @@
-"""KMSdeco (com.ruixin.led2020) payload encoder.
+"""KMSdeco payload encoder.
 
 The lights use a cheap 2.4 GHz receiver. The app emulates its frames with a
 non-connectable BLE advertisement whose manufacturer data (company id 0x0F71)
