@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KMSdeco",
+        "description": "Controls KMSdeco lights by broadcasting Bluetooth advertisements from this Home Assistant machine. The lights cannot report their state, so what you see in Home Assistant is assumed.",
+        "data": {
+          "name": "Name",
+          "adapter": "Bluetooth adapter",
+          "groups": "Groups"
+        },
+        "data_description": {
+          "adapter": "Local adapter that sends the commands, e.g. hci0. Bluetooth proxies (ESPHome) cannot be used.",
+          "groups": "Group(s) to control, like 'Group Choice' in the app. Lights are in group 1 unless you changed that."
+        }
+      }
+    },
+    "error": {
+      "no_permission": "Home Assistant is not allowed to use the Bluetooth management interface (needs NET_ADMIN). See the README.",
+      "no_bluetooth": "This system has no Bluetooth support available to Home Assistant.",
+      "adapter_not_found": "This Bluetooth adapter was not found.",
+      "not_powered": "The Bluetooth adapter is switched off.",
+      "not_supported": "This adapter does not support advertising.",
+      "cannot_connect": "No response from the Bluetooth management interface.",
+      "invalid_adapter": "Enter the adapter as hci0, hci1, ...",
+      "no_groups": "Choose at least one group."
+    },
+    "abort": {
+      "already_configured": "These groups on this adapter are already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "KMSdeco options",
+        "data": {
+          "groups": "Groups",
+          "duration": "Broadcast duration per command",
+          "interval": "Advertising interval"
+        },
+        "data_description": {
+          "duration": "The app uses 1000 ms.",
+          "interval": "100 ms matches the app. Faster makes the lights react to on/off only when the burst ends."
+        }
+      }
+    },
+    "error": {
+      "no_groups": "Choose at least one group."
+    }
+  },
+  "selector": {
+    "groups": {
+      "options": {
+        "1": "Group 1",
+        "2": "Group 2",
+        "3": "Group 3",
+        "4": "Group 4",
+        "5": "Group 5",
+        "6": "Group 6",
+        "7": "Group 7",
+        "8": "Group 8"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "speed": {
+        "name": "Speed",
+        "state": {
+          "1": "1 (slow)",
+          "2": "2",
+          "3": "3",
+          "4": "4 (fast)"
+        }
+      },
+      "timer": {
+        "name": "Timer",
+        "state": {
+          "off": "Off",
+          "4h": "4 h on",
+          "6h": "6 h on",
+          "8h": "8 h on",
+          "cycle": "6 h on / 6 h off (or 3 h on / 9 h off)"
+        }
+      }
+    },
+    "button": {
+      "pair": {
+        "name": "Pair to group {group}"
+      }
+    }
+  }
+}
