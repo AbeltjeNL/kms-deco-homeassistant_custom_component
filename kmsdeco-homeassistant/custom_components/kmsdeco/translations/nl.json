@@ -1,0 +1,93 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KMSdeco",
+        "description": "Bestuurt KMSdeco-verlichting door Bluetooth-advertenties uit te zenden vanaf deze Home Assistant-machine. De lampen melden hun status niet terug; wat je in Home Assistant ziet is een aanname.",
+        "data": {
+          "name": "Naam",
+          "adapter": "Bluetooth-adapter",
+          "groups": "Groepen"
+        },
+        "data_description": {
+          "adapter": "Lokale adapter die de commando's verstuurt, bijv. hci0. Bluetooth-proxy's (ESPHome) kunnen dit niet.",
+          "groups": "Groep(en) die je aanstuurt, zoals 'Group Choice' in de app. Lampen zitten in groep 1, tenzij je dat hebt veranderd."
+        }
+      }
+    },
+    "error": {
+      "no_permission": "Home Assistant mag de Bluetooth-beheerinterface niet gebruiken (NET_ADMIN nodig). Zie de README.",
+      "no_bluetooth": "Op dit systeem is geen Bluetooth beschikbaar voor Home Assistant.",
+      "adapter_not_found": "Deze Bluetooth-adapter is niet gevonden.",
+      "not_powered": "De Bluetooth-adapter staat uit.",
+      "not_supported": "Deze adapter ondersteunt geen advertising.",
+      "cannot_connect": "Geen antwoord van de Bluetooth-beheerinterface.",
+      "invalid_adapter": "Vul de adapter in als hci0, hci1, ...",
+      "no_groups": "Kies minstens één groep."
+    },
+    "abort": {
+      "already_configured": "Deze groepen op deze adapter zijn al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "KMSdeco-opties",
+        "data": {
+          "groups": "Groepen",
+          "duration": "Uitzendduur per commando",
+          "interval": "Advertising-interval"
+        },
+        "data_description": {
+          "duration": "De app gebruikt 1000 ms.",
+          "interval": "100 ms is het tempo van de app. Sneller zorgt ervoor dat aan/uit pas reageert als het uitzenden stopt."
+        }
+      }
+    },
+    "error": {
+      "no_groups": "Kies minstens één groep."
+    }
+  },
+  "selector": {
+    "groups": {
+      "options": {
+        "1": "Groep 1",
+        "2": "Groep 2",
+        "3": "Groep 3",
+        "4": "Groep 4",
+        "5": "Groep 5",
+        "6": "Groep 6",
+        "7": "Groep 7",
+        "8": "Groep 8"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "speed": {
+        "name": "Snelheid",
+        "state": {
+          "1": "1 (langzaam)",
+          "2": "2",
+          "3": "3",
+          "4": "4 (snel)"
+        }
+      },
+      "timer": {
+        "name": "Timer",
+        "state": {
+          "off": "Uit",
+          "4h": "4 uur aan",
+          "6h": "6 uur aan",
+          "8h": "8 uur aan",
+          "cycle": "6 u aan / 6 u uit (of 3 u aan / 9 u uit)"
+        }
+      }
+    },
+    "button": {
+      "pair": {
+        "name": "Koppel aan groep {group}"
+      }
+    }
+  }
+}
