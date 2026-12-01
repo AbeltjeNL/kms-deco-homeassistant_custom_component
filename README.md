@@ -1,5 +1,8 @@
 # KMSdeco — Home Assistant custom integration
 
+Reverse engineered from the **KMSdeco v2.9 Android app** and using **Android BTSnooping**.
+>[KMS Deco (10 FUNCTIONS) SMART FLAGPOLE LIGHT](http://www.kmsdeco.com/10-functions-smart-flagpole-light_p0660.html)
+
 Controls KMSdeco lights straight from the Bluetooth adapter of your
 Home Assistant machine. No ESP32 needed.
 
